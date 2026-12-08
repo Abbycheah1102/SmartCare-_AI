@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCare AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef4f8;
+    color: #17324d;
+}
+
+header {
+    background: #123b5d;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 480px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: #123b5d;
+}
+
+.hero {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.logo {
+    font-size: 55px;
+}
+
+.subtitle {
+    color: #16869a;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: none;
+    border-radius: 9px;
+    background: #167d91;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:active {
+    background: #123b5d;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccd5df;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">SmartCare AI</h2>
+    <p>Connected Health. Smarter Care.</p>
+</header>
+
+<main class="container">
+
+<section id="home">
+    <div class="hero">
+        <div class="logo">🏥</div>
+        <h1>SmartCare AI</h1>
+        <p class="subtitle">Better Monitoring. Better Smart Care.</p>
+        <p>Welcome to SmartCare AI, your health companion for smarter and more connected care.</p>
+    </div>
+
+    <div class="card">
+        <h3>Select Your Account</h3>
+        <button onclick="openDashboard('Patient')">Patient</button>
+        <button onclick="openDashboard('Doctor')">Doctor</button>
+        <button onclick="openDashboard('Caregiver')">Caregiver</button>
+    </div>
+</section>
+
+<section id="dashboard" class="hidden">
+    <h1 id="dashboardTitle">Dashboard</h1>
+    <p id="dashboardWelcome"></p>
+
+    <div id="patientFeatures" class="hidden">
+        <div class="card">
+            <h3>My Health Readings</h3>
+            <label>Temperature (°C)</label>
+            <input type="number" id="temperature" placeholder="Enter temperature">
+
+            <label>Blood Pressure</label>
+            <input type="text" id="pressure" placeholder="Example: 120/80">
+
+            <button onclick="saveReadings()">Save Readings</button>
+            <p id="readingResult"></p>
+          <p id="readingResult"></p>
+
+<h3>My Reading History</h3>
+<div id="history">
+    <p>No readings recorded yet.</p>
+</div>
+
+        </div>
+        </div>
+
+        <div class="card">
+            <h3>Health Assistant</h3>
+            <p>Welcome to your health support space.</p>
+            <p>Remember: SmartCare AI provides information, not medical diagnosis.</p>
+        </div>
+  <div class="card">
+            <h3>Daily Health Check-in</h3>
+            <p>Tell us how you are feeling today.</p>
+
+            <label>Heart Rate (beats per minute)</label>
+            <input type="number" id="heartRate"
+            placeholder="Enter heart rate">
+
+            <label>How are you feeling?</label>
+            <select id="mood">
+                <option value="">Select your mood</option>
+                <option>Feeling good</option>
+                <option>Feeling okay</option>
+                <option>Feeling tired</option>
+                <option>Feeling unwell</option>
+            </select>
+
+            <label>Medication status</label>
+            <select id="medication">
+                <option value="">Select status</option>
+                <option>Taken as prescribed</option>
+                <option>Not taken</option>
+                <option>Not applicable</option>
+            </select>
+
+            <label>Symptoms or notes</label>
+            <textarea id="symptoms"
+            placeholder="Write your notes here..."
+            rows="4"></textarea>
+
+            <button onclick="saveCheckin()">
+                Submit Daily Check-in
+            </button>
+
+            <h3>Check-in History</h3>
+            <div id="checkinHistory">
+                <p>No check-ins yet.</p>
+            </div>
+    <div class="card">
+    <h3>Medication Reminders</h3>
+
+    <label>Medication Name</label>
+    <input type="text" id="medName"
+    placeholder="Enter medication name">
+
+    <label>Instructions</label>
+    <input type="text" id="medInstructions"
+    placeholder="As prescribed">
+
+    <label>Reminder Time</label>
+    <<input
+    type="text"
+    id="medTime"
+    placeholder="Enter time e.g. 08:30"
+    onfocus="this.type='time'"
+    onblur="if(!this.value)this.type='text'"
+>
+    <button onclick="addMedication()">
+        Add Reminder
+    </button>
+
+    <h3>My Medication Schedule</h3>
+    <div id="medicationList">
+        <p>No reminders added yet.</p>
+    </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Smart Health Insights</h3>
+
+    <p>Your personal health activity summary.</p>
+
+    <button onclick="showHealthInsights()">
+        View Health Insights
+    </button>
+
+    <div id="healthInsights"></div>
+    <h4>Patient Progress Chart</h4>
+
+<p>Track recorded temperature readings over time.</p>
+
+<canvas id="progressChart" width="320" height="200"></canvas>
+
+<div id="chartMessage"></div>
+  </div>
+    </div>
+
+    <div id="doctorFeatures" class="hidden">
+        <div class="card">
+            <h3>Doctor Workspace</h3>
+            <p>Review patient health updates and daily check-ins.</p>
+
+<button onclick="viewPatientUpdates()">
+    View Patient Updates
+</button>
+
+<div id="doctorPatientUpdates"></div>
+          <div id="doctorPatientUpdates"></div>
+
+<h4>Health Notifications</h4>
+
+<div id="doctorNotifications">
+    <p>No new notifications.</p>
+</div>
+        </div>
+    </div>
+
+    <div id="caregiverFeatures" class="hidden">
+        <div class="card">
+            <h3>Caregiver Workspace</h3>
+            <p>Support patient care by reviewing health updates and recording care activities.</p>
+
+<button onclick="viewCaregiverUpdates()">
+    View Patient Updates
+</button>
+
+<div id="caregiverPatientUpdates"></div>
+          <h4>Family Health Notifications</h4>
+
+<div id="familyNotifications">
+    <p>No new notifications.</p>
+</div>
+
+<h4>Care Notes</h4>
+
+<textarea id="careNotes" placeholder="Write care notes here..."></textarea>
+
+<button onclick="saveCareNotes()">Save Care Notes</button>
+
+<div id="careNotesHistory"></div>
+        </div>
+    </div>
+
+    <button onclick="goHome()">Back to Home</button>
+</section>
+
+</main>
+
+<footer>
+    © 2026 SmartCare AI. All rights reserved.
+</footer>
+
+<script>
+function openDashboard(role) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("dashboardTitle").textContent =
+        role + " Dashboard";
+
+    document.getElementById("dashboardWelcome").textContent =
+        "Welcome to your " + role.toLowerCase() + " workspace.";
+
+    document.getElementById("patientFeatures").classList.add("hidden");
+    document.getElementById("doctorFeatures").classList.add("hidden");
+    document.getElementById("caregiverFeatures").classList.add("hidden");
+
+    if (role === "Patient") {
+        document.getElementById("patientFeatures").classList.remove("hidden");
+    }
+
+    if (role === "Doctor") {
+        document.getElementById("doctorFeatures").classList.remove("hidden");
+    }
+
+    if (role === "Caregiver") {
+        document.getElementById("caregiverFeatures").classList.remove("hidden");
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+function saveReadings() {
+    const temperature =
+        document.getElementById("temperature").value;
+
+    const pressure =
+        document.getElementById("pressure").value;
+
+    const result =
+        document.getElementById("readingResult");
+
+    const history =
+        document.getElementById("history");
+if (!window.healthRecords) {
+    window.healthRecords = [];
+}
+    if (!temperature && !pressure) {
+        result.textContent = "Please enter at least one reading.";
+        return;
+    }
+window.healthRecords.push({
+    date: new Date().toLocaleString(),
+    temperature: document.getElementById("temperature").value.trim(),
+    pressure: document.getElementById("pressure").value.trim()
+});
+    const date = new Date().toLocaleString();
+
+    const entry = document.createElement("div");
+    entry.className = "card";
+
+    entry.innerHTML = `
+        <h4>Health Record</h4>
+        <p>Date: ${date}</p>
+        <p>Temperature: ${temperature || "Not entered"} °C</p>
+        <p>Blood Pressure: ${pressure || "Not entered"}</p>
+    `;
+
+    if (history.textContent.includes("No readings recorded yet.")) {
+        history.innerHTML = "";
+    }
+
+    history.prepend(entry);
+  sendHealthNotifications(temperature, pressure);
+    drawProgressChart();
+    result.textContent = "Reading saved successfully!";
+
+    document.getElementById("temperature").value = "";
+    document.getElementById("pressure").value = "";
+}
+function saveCheckin() {
+    const heartRate = document.getElementById("heartRate").value;
+    const mood = document.getElementById("mood").value;
+    const medication = document.getElementById("medication").value;
+    const symptoms = document.getElementById("symptoms").value;
+
+    if (!heartRate || !mood || !medication) {
+        alert("Please complete the required fields.");
+        return;
+    }
+
+    const history = document.getElementById("checkinHistory");
+
+    if (history.textContent.includes("No check-ins yet.")) {
+        history.innerHTML = "";
+    }
+
+    const entry = document.createElement("div");
+    entry.className = "card";
+
+    const date = new Date().toLocaleString();
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Daily Check-in";
+
+    const dateText = document.createElement("p");
+    dateText.textContent = "Date: " + date;
+
+    const rateText = document.createElement("p");
+    rateText.textContent = "Heart rate: " + heartRate + " bpm";
+
+    const moodText = document.createElement("p");
+    moodText.textContent = "Mood: " + mood;
+
+    const medicationText = document.createElement("p");
+    medicationText.textContent = "Medication: " + medication;
+
+    const notesText = document.createElement("p");
+    notesText.textContent = "Notes: " + (symptoms || "None");
+
+    entry.append(
+        heading, dateText, rateText,
+        moodText, medicationText, notesText
+    );
+
+    history.prepend(entry);
+
+    alert("Daily check-in saved successfully!");
+
+    document.getElementById("heartRate").value = "";
+    document.getElementById("mood").value = "";
+    document.getElementById("medication").value = "";
+    document.getElementById("symptoms").value = "";
+      }
+  function addMedication() {
+    const name = document.getElementById("medName").value.trim();
+    const instructions = document.getElementById("medInstructions").value.trim();
+    const time = document.getElementById("medTime").value;
+
+    if (!name || !instructions || !time) {
+        alert("Please complete all medication fields.");
+        return;
+    }
+
+    const list = document.getElementById("medicationList");
+
+    if (list.textContent.includes("No reminders added yet.")) {
+        list.innerHTML = "";
+    }
+
+    const item = document.createElement("div");
+    item.className = "card";
+
+    const title = document.createElement("h4");
+    title.textContent = name;
+
+    const details = document.createElement("p");
+    details.textContent = "Instructions: " + instructions;
+
+    const reminder = document.createElement("p");
+    reminder.textContent = "Reminder time: " + time;
+
+    item.append(title, details, reminder);
+    list.appendChild(item);
+
+    document.getElementById("medName").value = "";
+    document.getElementById("medInstructions").value = "";
+    document.getElementById("medTime").value = "";
+
+    alert("Medication reminder added!");
+  }
+  function viewPatientUpdates() {
+    const updates = document.getElementById("doctorPatientUpdates");
+    const readings = document.getElementById("history");
+    const checkins = document.getElementById("checkinHistory");
+
+    updates.innerHTML = "";
+
+    updates.innerHTML += "<h4>Patient Health Readings</h4>";
+    updates.innerHTML += readings
+        ? readings.innerHTML || "<p>No health readings recorded yet.</p>"
+        : "<p>Health readings are not available.</p>";
+
+    updates.innerHTML += "<h4>Daily Check-in History</h4>";
+    updates.innerHTML += checkins
+        ? checkins.innerHTML || "<p>No check-ins recorded yet.</p>"
+        : "<p>Check-in history is not available.</p>";
+  }
+  function viewCaregiverUpdates() {
+    const updates = document.getElementById("caregiverPatientUpdates");
+    const readings = document.getElementById("history");
+    const checkins = document.getElementById("checkinHistory");
+
+    updates.innerHTML = `
+        <h4>Patient Health Readings</h4>
+        ${readings ? readings.innerHTML || "<p>No readings yet.</p>" : "<p>Not available.</p>"}
+
+        <h4>Daily Check-in History</h4>
+        ${checkins ? checkins.innerHTML || "<p>No check-ins yet.</p>" : "<p>Not available.</p>"}
+    `;
+}
+
+function saveCareNotes() {
+    const notes = document.getElementById("careNotes");
+    const history = document.getElementById("careNotesHistory");
+
+    if (!notes.value.trim()) {
+        alert("Please write a care note first.");
+        return;
+    }
+
+    const entry = document.createElement("p");
+    entry.textContent = new Date().toLocaleString() + " - " + notes.value;
+
+    history.appendChild(entry);
+    notes.value = "";
+
+    alert("Care note saved!");
+}
+  function showHealthInsights() {
+    const insights = document.getElementById("healthInsights");
+
+    const readings = document.getElementById("history");
+    const checkins = document.getElementById("checkinHistory");
+
+    const readingCount = readings
+        ? readings.children.length : 0;
+
+    const checkinCount = checkins
+        ? checkins.children.length : 0;
+
+    insights.innerHTML = `
+        <h4>Your Health Activity</h4>
+        <p>Recorded health readings: ${readingCount}</p>
+        <p>Completed daily check-ins: ${checkinCount}</p>
+        <p>Keep recording your daily updates to build your health history.</p>
+        <p><strong>Reminder:</strong> SmartCare AI provides information, not medical diagnosis.</p>
+    `;
+  }
+  function drawProgressChart() {
+    const canvas = document.getElementById("progressChart");
+    const message = document.getElementById("chartMessage");
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    const records = (window.healthRecords || [])
+        .filter(r => r.temperature !== "")
+        .map(r => ({
+            date: r.date,
+            temperature: parseFloat(r.temperature)
+        }))
+        .filter(r => Number.isFinite(r.temperature));
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (records.length === 0) {
+        message.textContent = "No temperature readings available yet.";
+        return;
+    }
+
+    message.textContent = "Temperature readings (°C)";
+
+    const values = records.map(r => r.temperature);
+    const min = Math.min(...values) - 1;
+    const max = Math.max(...values) + 1;
+
+    const left = 40, right = 300;
+    const top = 20, bottom = 160;
+
+    ctx.strokeStyle = "#888";
+    ctx.beginPath();
+    ctx.moveTo(left, top);
+    ctx.lineTo(left, bottom);
+    ctx.lineTo(right, bottom);
+    ctx.stroke();
+
+    records.forEach((record, index) => {
+        const x = records.length === 1
+            ? 170
+            : left + index * (right - left) / (records.length - 1);
+
+        const y = bottom -
+            ((record.temperature - min) / (max - min)) * (bottom - top);
+
+        let color = "#888";
+
+        if (index > 0) {
+            if (record.temperature > records[index - 1].temperature) {
+                color = "red";
+            } else if (record.temperature < records[index - 1].temperature) {
+                color = "blue";
+            } else {
+                color = "green";
+            }
+        }
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (index > 0) {
+            const previous = records[index - 1];
+            const previousX = records.length === 1
+                ? 170
+                : left + (index - 1) * (right - left) / (records.length - 1);
+
+            const previousY = bottom -
+                ((previous.temperature - min) / (max - min)) * (bottom - top);
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(previousX, previousY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+
+        ctx.fillStyle = "#888";
+        ctx.fillText(record.temperature, x - 10, y - 10);
+    });
+
+    message.innerHTML = `
+        <p><span style="color:red">●</span> Increased</p>
+        <p><span style="color:blue">●</span> Decreased</p>
+        <p><span style="color:green">●</span> Unchanged</p>
+    `;
+  }
+  function sendHealthNotifications(temperature, pressure) {
+    const doctorBox = document.getElementById("doctorNotifications");
+    const familyBox = document.getElementById("familyNotifications");
+
+    const time = new Date().toLocaleString();
+
+    const message = document.createElement("div");
+    message.className = "card";
+
+    message.innerHTML = `
+        <h4>New Patient Health Update</h4>
+        <p>A patient has submitted new health readings.</p>
+        <p>Temperature: ${temperature || "Not entered"}</p>
+        <p>Blood pressure: ${pressure || "Not entered"}</p>
+        <p>Recorded: ${time}</p>
+        <p>Please review the patient's update.</p>
+    `;
+
+    if (doctorBox) {
+        if (doctorBox.textContent.includes("No new notifications")) {
+            doctorBox.innerHTML = "";
+        }
+        doctorBox.prepend(message.cloneNode(true));
+    }
+
+    if (familyBox) {
+        if (familyBox.textContent.includes("No new notifications")) {
+            familyBox.innerHTML = "";
+        }
+        familyBox.prepend(message.cloneNode(true));
+    }
+  }
+</script>
+
+</body>
+</html>
